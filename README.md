@@ -1,25 +1,28 @@
 # skillsforyou
 
-Original, practical skills for working effectively with AI coding agents.
+A small collection of practical skills for getting better work out of AI coding agents.
 
-## Included Skills
+Most agent packs dump dozens of generic rules into context. These focus on a few everyday habits that actually keep sessions fast, clean, and easy to review.
+
+## Skills
 
 | Skill | What it does |
 | --- | --- |
-| [`context-budget`](skills/context-budget/SKILL.md) | Keeps agent sessions lean, avoids noisy output dumps, and structures clean handoffs. |
-| [`diff-minimalist`](skills/diff-minimalist/SKILL.md) | Enforces surgical, minimal, easy-to-review edits with zero drive-by changes. |
-| [`assumption-audit`](skills/assumption-audit/SKILL.md) | Surfaces hidden assumptions and blocking questions before writing code. |
+| [`context-budget`](skills/context-budget/SKILL.md) | Keeps long sessions lean, cuts noisy output, and leaves clean handoffs. |
+| [`diff-minimalist`](skills/diff-minimalist/SKILL.md) | Sticks to small, targeted edits with no drive-by refactors. |
+| [`assumption-audit`](skills/assumption-audit/SKILL.md) | Calls out key assumptions and blocking questions before writing code. |
+| [`repo-recon`](skills/repo-recon/SKILL.md) | Maps an unfamiliar repo's layout, commands, and conventions before editing. |
 
-## Usage
+## Install
 
-Copy any skill folder into your agent's skills directory, for example:
+Copy any skill folder into your agent's skills directory:
 
-- **Antigravity / shared agents:** `~/.agents/skills/<skill-name>/SKILL.md`
+- **Antigravity / shared:** `~/.agents/skills/<skill-name>/SKILL.md`
 - **Claude Code:** `~/.claude/skills/<skill-name>/SKILL.md`
 
 ## Status
 
-Currently **private** while curating and refining the initial skill set.
+Still private while the first batch of skills is being tested and tightened up.
 
 ## License
 
