@@ -6,6 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
 [![Skills](https://img.shields.io/badge/skills-6-6C63FF?style=flat-square)](#skills)
+[![Validate Skills](https://github.com/Parthwebde12/skillsforyou/actions/workflows/validate.yml/badge.svg)](https://github.com/Parthwebde12/skillsforyou/actions/workflows/validate.yml)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md)
 
 </div>

@@ -3,7 +3,7 @@ name: Validate Skills
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [master]
 
 jobs:
   validate:
@@ -55,6 +55,18 @@ jobs:
 
               if f"skills/{entry.name}/SKILL.md" not in readme:
                   errors.append(f"README.md: missing link to skills/{entry.name}/SKILL.md")
+
+          # Validate relative Markdown links in README.md and skills/*/SKILL.md
+          md_files = [root / "README.md", *sorted(skills_dir.glob("*/SKILL.md"))]
+          link_pattern = re.compile(r"\[[^\]]+\]\(([^)#]+)(?:#[^)]*)?\)")
+          for md_file in md_files:
+              content = md_file.read_text(encoding="utf-8")
+              for target in link_pattern.findall(content):
+                  if target.startswith(("http://", "https://", "mailto:")):
+                      continue
+                  resolved = (md_file.parent / target).resolve()
+                  if not resolved.exists():
+                      errors.append(f"{md_file}: broken relative link '{target}'")
 
           if errors:
               print("\n".join(f"ERROR: {e}" for e in errors))
