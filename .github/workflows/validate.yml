@@ -1,0 +1,64 @@
+name: Validate Skills
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate skill frontmatter and README index
+        run: |
+          python3 - <<'EOF'
+          import pathlib
+          import re
+          import sys
+
+          root = pathlib.Path(".")
+          readme = (root / "README.md").read_text(encoding="utf-8")
+          skills_dir = root / "skills"
+          errors = []
+
+          for entry in sorted(skills_dir.iterdir()):
+              if not entry.is_dir() or entry.name.startswith("_"):
+                  continue
+
+              skill_file = entry / "SKILL.md"
+              if not skill_file.exists():
+                  errors.append(f"Missing SKILL.md in {entry}")
+                  continue
+
+              text = skill_file.read_text(encoding="utf-8")
+              match = re.match(r"^---\r?\n(.*?)\r?\n---\r?\n", text, re.S)
+              if not match:
+                  errors.append(f"{skill_file}: missing YAML frontmatter block")
+                  continue
+
+              fm = match.group(1)
+              name_match = re.search(r"^name:\s*(.+)$", fm, re.M)
+              desc_match = re.search(r"^description:\s*(.+)$", fm, re.M)
+
+              if not name_match:
+                  errors.append(f"{skill_file}: missing 'name' in frontmatter")
+              elif name_match.group(1).strip() != entry.name:
+                  errors.append(
+                      f"{skill_file}: frontmatter name '{name_match.group(1).strip()}' "
+                      f"does not match folder '{entry.name}'"
+                  )
+
+              if not desc_match or not desc_match.group(1).strip():
+                  errors.append(f"{skill_file}: missing 'description' in frontmatter")
+
+              if f"skills/{entry.name}/SKILL.md" not in readme:
+                  errors.append(f"README.md: missing link to skills/{entry.name}/SKILL.md")
+
+          if errors:
+              print("\n".join(f"ERROR: {e}" for e in errors))
+              sys.exit(1)
+
+          print("All skills validated successfully.")
+          EOF
